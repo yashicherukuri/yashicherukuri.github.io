@@ -1109,7 +1109,7 @@ footer{background:#F4F4F4;padding:clamp(40px,4.5vw,60px) var(--gutter) clamp(120
 .sub .pax-lab{display:block;font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 
 /* section heads: hairline, counter, huge type */
-.sub .pax-sec{margin-top:clamp(110px,13vw,190px)}
+.sub .pax-sec{margin-top:0!important;padding-top:clamp(40px,4.5vw,68px)!important;padding-bottom:0!important}
 .sub .pax-head{max-width:1000px;margin-bottom:clamp(40px,5vw,84px)}
 .sub .pax-head small{display:flex;align-items:center;gap:16px;margin-bottom:34px;padding-top:22px;border-top:1px solid var(--ink);font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .sub .pax-head small:before{counter-increment:sec;content:"0" counter(sec);font:600 13px var(--display);color:var(--ok)}
@@ -1152,9 +1152,11 @@ footer{background:#F4F4F4;padding:clamp(40px,4.5vw,60px) var(--gutter) clamp(120
 .sub .pax-quote.sm{grid-column:1/-1;margin:20px 0 0;font-size:clamp(22px,2.4vw,32px)}
 
 /* flow chips */
-.sub .pax-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 clamp(20px,3vw,40px)}
-.sub .pax-flow span{padding:11px 18px;border:1px solid var(--ink);border-radius:999px;font:500 14px var(--display);color:var(--ink);transition:.4s}
-.sub .pax-flow i{font-style:normal;color:#9aa4b5}
+.sub .pax-flow{display:flex;flex-wrap:wrap;gap:10px 10px;align-items:center;margin:0 0 clamp(20px,3vw,40px)}
+.sub .pax-flow span{flex:none;padding:10px 14px;border:1px solid var(--ink);border-radius:999px;font:500 13.5px var(--display);color:var(--ink);transition:.4s}
+.sub .pax-flow i{position:relative;flex:none;width:20px;height:12px;font-size:0;font-style:normal;color:transparent}
+.sub .pax-flow i:before{content:"";position:absolute;left:1px;right:2px;top:50%;height:1.5px;margin-top:-.75px;background:#9aa4b5;border-radius:2px}
+.sub .pax-flow i:after{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;border-top:1.5px solid #9aa4b5;border-right:1.5px solid #9aa4b5;transform:translateY(-50%) rotate(45deg)}
 .sub .pax-flow span.hot{background:var(--okb);border-color:var(--okb);color:#012;transform:translateY(-4px) scale(1.06);box-shadow:0 10px 24px rgba(9,208,135,.35)}
 
 /* chapters */
@@ -1183,6 +1185,30 @@ footer{background:#F4F4F4;padding:clamp(40px,4.5vw,60px) var(--gutter) clamp(120
 .sub .pax-vis .hi{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,22px);min-width:0}
 .sub .pax-vis .hi.solo{margin:0 auto}
 .sub .pax-vis .ph{flex:0 1 clamp(160px,19vw,290px);margin:0}
+.sub .pax-vis figure.ph{aspect-ratio:auto;overflow:visible;display:block;height:auto;flex:1 1 0;min-width:0;max-width:250px}
+.sub .pax-vis .hi.two figure.ph{max-width:200px}
+.sub .pax-vis figure.ph{padding:0;background:none;border-radius:0}
+/* chapter with equal-size wireframe + final: wireframe is a long scroll, auto-scrolls inside a phone frame */
+.sub .pax-ch.eq .pax-vis{align-items:flex-start;gap:clamp(18px,2.4vw,36px)}
+.sub .pax-ch.eq .pax-vis .ar{display:none}
+.sub .pax-ch.eq .pax-vis .lo,.sub .pax-ch.eq .pax-vis .hi{flex:0 0 clamp(190px,19vw,250px);width:clamp(190px,19vw,250px)}
+.sub .pax-ch.eq .pax-vis figure.ph{flex:0 0 100%;width:100%;max-width:none}
+.sub .pax-ch.eq .pax-vis .lo img,.sub .pax-ch.eq .pax-vis figure.ph img{display:block;width:100%;aspect-ratio:46/100!important;object-fit:cover;border-radius:clamp(30px,3.2vw,44px);border:6px solid #000}
+.sub .pax-ch.eq .pax-vis .lo img{filter:none;object-position:50% 0;animation:poScroll 16s ease-in-out infinite alternate}
+@keyframes poScroll{0%,8%{object-position:50% 0}92%,100%{object-position:50% 100%}}
+@media(prefers-reduced-motion:reduce){.sub .pax-ch.eq .pax-vis .lo img{animation:none}}
+/* chapter with three equal screens: text on top, big row below */
+.sub .pax-ch.tri{grid-template-columns:minmax(0,1fr);gap:clamp(36px,4vw,64px)}
+.sub .pax-ch.tri .pax-tx{order:0;max-width:880px}
+.sub .pax-ch.tri .pax-vis{align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:clamp(18px,3vw,48px)}
+.sub .pax-ch.tri .pax-vis .ar{display:none}
+.sub .pax-ch.tri .pax-vis .lo,.sub .pax-ch.tri .pax-vis .hi{flex:none;display:contents}
+.sub .pax-ch.tri .pax-vis .lo,.sub .pax-ch.tri .pax-vis figure.ph{display:block;flex:0 0 clamp(210px,26vw,320px);width:clamp(210px,26vw,320px);max-width:none;margin:0}
+.sub .pax-ch.tri .pax-vis .hi.two .ph:nth-child(2){margin-bottom:0}
+.sub .pax-ch.tri .pax-vis .lo img,.sub .pax-ch.tri .pax-vis figure.ph img{display:block;width:100%;aspect-ratio:49/100!important;object-fit:cover;border-radius:clamp(30px,3.4vw,46px);border:6px solid #000}
+.sub .pax-ch.tri .pax-vis .lo img{filter:grayscale(1)}
+.sub .pax-vis figure.ph img{position:static!important;inset:auto!important;aspect-ratio:auto!important;height:auto!important;width:100%}
+.sub .pax-vis .hi{flex:1 1 0;min-width:0;justify-content:center}
 .sub .pax-vis .hi.two .ph{flex-basis:clamp(140px,15.5vw,235px)}
 .sub .pax-vis .hi.two .ph:nth-child(2){margin-bottom:clamp(20px,3vw,48px)}
 .sub .pax-vis .ph img{display:block;width:100%;height:auto;aspect-ratio:440/956;object-fit:cover;border-radius:clamp(26px,2.8vw,40px);border:6px solid #000;box-shadow:0 0 0 2px #303E54,0 40px 70px -24px rgba(15,30,60,.55),0 0 60px rgba(23,139,255,.12)}
@@ -11553,7 +11579,6 @@ function removePage() {
         </div>
         <div class="pax-hero-vid"><video data-asset="po-app.mp4" width="408" height="840" muted loop playsinline preload="metadata" data-autoplay></video></div>
       </header>
-      <div class="pax-tick" aria-hidden="true"><div><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i></div></div>
       <div class="pax-kpis rv"><div><b class="pax-stat">85<small>%</small></b><span>task success</span></div><div><b class="pax-stat">83.7</b><span>average SUS score</span></div><div><b class="pax-stat">7</b><span>taps, plan to live trip</span></div></div>
 
       <section class="pax-sec">
@@ -11579,40 +11604,40 @@ function removePage() {
         <div class="pax-head"><small>The trip, step by step</small><h3 class="rv">From first tap to <em>a finished charge.</em></h3><p class="rv">Each chapter shows the early wireframe next to the final screen: what it does, why it looks that way, and what testing showed.</p></div>
         <div class="pax-flow rv"><span>Home</span><i>→</i><span>Plan a trip</span><i>→</i><span>Search</span><i>→</i><span>Route overview</span><i>→</i><span>Charging stops</span><i>→</i><span>Send to car</span><i>→</i><span>Route sent</span><i>→</i><span>Live trip</span><i>→</i><span>Charging</span></div>
 
-        <article class="pax-ch rv"><div class="pax-tx"><div class="pax-eb"><b>01</b><span>Home</span><i>Driver-first clarity</i></div><h4>Your car, <em>at a glance.</em></h4>
+        <article class="pax-ch eq rv"><div class="pax-tx"><div class="pax-eb"><b>01</b><span>Home</span><i>Driver-first clarity</i></div><h4>Your car, <em>at a glance.</em></h4>
           <p class="what">Range, charge and lock status sit at the top. Unlock, Locate and Open Trunk are one tap away, with climate, drive mode and a map shortcut below.</p>
           <div class="pax-notes"><div><small>Why this</small><p>Early wireframes let the battery, range and 3-D car take over more than half the screen. The final home folds them into one status row so the map and quick actions stay in reach.</p></div><div class="t"><small>What testing showed</small><p>Testers called the home screen the most intuitive in the app, and liked the darker interface for being easier on the eyes.</p></div></div></div>
-          <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-01.jpg" alt="Early home wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi"><figure class="ph"><img data-asset="po-fl-01.jpg" alt="Final home screen" loading="lazy"><figcaption>Final</figcaption></figure></div></div></article>
+          <div class="pax-vis"><figure class="lo"><img src="assets/media/po-lo-01b.jpg" alt="Home screen wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi"><figure class="ph"><img data-asset="po-fl-01.jpg" alt="Final home screen" loading="lazy"><figcaption>Final</figcaption></figure></div></div></article>
 
-        <article class="pax-ch flip rv"><div class="pax-tx"><div class="pax-eb"><b>02</b><span>Plan a trip</span><i>Performance with personalization</i></div><h4>Where to? <em>Start from the map.</em></h4>
+        <article class="pax-ch flip tri rv"><div class="pax-tx"><div class="pax-eb"><b>02</b><span>Plan a trip</span><i>Performance with personalization</i></div><h4>Where to? <em>Start from the map.</em></h4>
           <p class="what">Plan trip opens on a full-width map with quick chips for Parking, Charging and Favorites, plus a row of nearby suggestions. Typing a destination lists matching places as you go.</p>
           <div class="pax-notes"><div><small>Why this</small><p>The planner went from search-centric to map-first, with chips instead of extra screens. Suggestions follow Apple Maps’ pattern, but offer places worth stopping at: coffee, food, hotels.</p></div><div class="t"><small>What testing showed</small><p>Testers liked the photos on the suggestions, and some wanted them based on their travel history.</p></div></div></div>
-          <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-02.jpg" alt="Plan trip wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img data-asset="po-fl-02.jpg" alt="Final plan trip screen" loading="lazy"><figcaption>Final</figcaption></figure><figure class="ph"><img data-asset="po-fl-03.jpg" alt="Final destination search" loading="lazy"><figcaption>Search</figcaption></figure></div></div></article>
+          <div class="pax-vis"><figure class="lo"><img src="assets/media/po-lo-02c.jpg" alt="Plan trip wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img src="assets/media/po-fl-02b.jpg" alt="Final plan trip screen" style="aspect-ratio:1032/2000" loading="lazy"><figcaption>Final</figcaption></figure><figure class="ph"><img src="assets/media/po-fl-02c.jpg" alt="Final destination search" style="aspect-ratio:921/2000" loading="lazy"><figcaption>Search</figcaption></figure></div></div></article>
 
-        <article class="pax-ch rv"><div class="pax-tx"><div class="pax-eb"><b>03</b><span>Route overview</span><i>Driver-first clarity</i></div><h4>The whole drive, <em>before you go.</em></h4>
+        <article class="pax-ch eq rv"><div class="pax-tx"><div class="pax-eb"><b>03</b><span>Route overview</span><i>Driver-first clarity</i></div><h4>The whole drive, <em>before you go.</em></h4>
           <p class="what">Distance, drive time and arrival sit up top. The suggested charger is added along the way, and the expected charge on arrival and a Send to car button sit at the bottom.</p>
           <div class="pax-notes"><div><small>Why this</small><p>An earlier version had a separate add-a-stop screen. Merging it into the route overview cut a step. Charging stops are placed automatically so people don’t plan them by hand.</p></div><div class="t"><small>What testing showed</small><p>The route overview was one tester’s favorite screen. Others weren’t sure what the arrival percentage meant, so the final spells it out as “Expected Charge on Arrival”.</p></div></div></div>
           <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-04.jpg" alt="Route overview wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi"><figure class="ph"><img data-asset="po-fl-04.jpg" alt="Final route overview" loading="lazy"><figcaption>Final</figcaption></figure></div></div></article>
 
-        <article class="pax-ch flip rv"><div class="pax-tx"><div class="pax-eb"><b>04</b><span>Charging stop</span><i>Performance with personalization</i></div><h4>Pick the stop <em>that fits your trip.</em></h4>
+        <article class="pax-ch flip tri rv"><div class="pax-tx"><div class="pax-eb"><b>04</b><span>Charging stop</span><i>Performance with personalization</i></div><h4>Pick the stop <em>that fits your trip.</em></h4>
           <p class="what">Each charger card shows its name, address, price per kWh, expected charge on arrival, charging time and a photo, with a Select button. Edit the suggested stop to charge sooner or later, and the route updates.</p>
           <div class="pax-notes"><div><small>Why this</small><p>The map got bigger and the zoom buttons went away (pinch and scroll instead). Smaller cards carry the details people compare: price, charge time, battery on arrival and how long it takes to get there.</p></div><div class="t"><small>What testing showed</small><p>Price mattered most when choosing a charger. Some testers tapped the whole card instead of the white button.</p></div></div></div>
-          <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-05.jpg" alt="Charger selection wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img data-asset="po-fl-05.jpg" alt="Final charger card" loading="lazy"><figcaption>Final</figcaption></figure><figure class="ph"><img data-asset="po-fl-06.jpg" alt="Route updated with the new charger" loading="lazy"><figcaption>Updated route</figcaption></figure></div></div></article>
+          <div class="pax-vis"><figure class="lo"><img src="assets/media/po-lo-04b.jpg" alt="Charging stop wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img src="assets/media/po-fl-04b.jpg" alt="Final charger card" loading="lazy"><figcaption>Final</figcaption></figure><figure class="ph"><img src="assets/media/po-fl-04c.jpg" alt="Updated route with the chosen charger" loading="lazy"><figcaption>Updated route</figcaption></figure></div></div></article>
 
-        <article class="pax-ch rv"><div class="pax-tx"><div class="pax-eb"><b>05</b><span>Send to car</span><i>Driver-first clarity</i></div><h4>Sent. <em>And you know it.</em></h4>
+        <article class="pax-ch eq rv"><div class="pax-tx"><div class="pax-eb"><b>05</b><span>Send to car</span><i>Driver-first clarity</i></div><h4>Sent. <em>And you know it.</em></h4>
           <p class="what">A green “Route sent to vehicle” toast confirms the handoff. Back on home, a “View active trip” banner stays until the trip is over.</p>
           <div class="pax-notes"><div><small>Why this</small><p>In BMW and FordPass, people couldn’t tell whether a trip had been sent, and My Porsche reviews said “didn’t know if it sent.” The confirmation makes the handoff obvious.</p></div><div class="t"><small>What testing showed</small><p>Some testers missed an early notice because it was small and quick. The toast now stays a couple of seconds or until it’s closed, and the banner stays put.</p></div></div></div>
           <div class="pax-vis"><div class="hi two solo"><figure class="ph"><img data-asset="po-fl-07.jpg" alt="Home with a route sent toast" loading="lazy"><figcaption>Route sent</figcaption></figure><figure class="ph"><img data-asset="po-fl-08.jpg" alt="Home with a View active trip banner" loading="lazy"><figcaption>Active trip banner</figcaption></figure></div></div></article>
 
-        <article class="pax-ch flip rv"><div class="pax-tx"><div class="pax-eb"><b>06</b><span>Drive</span><i>Driver-first clarity</i></div><h4>On the road, <em>the map takes over.</em></h4>
+        <article class="pax-ch flip eq rv"><div class="pax-tx"><div class="pax-eb"><b>06</b><span>Drive</span><i>Driver-first clarity</i></div><h4>On the road, <em>the map takes over.</em></h4>
           <p class="what">Tap the banner to open the live trip: route, distance left, time left, arrival time and the charging stop ahead.</p>
           <div class="pax-notes"><div><small>Why this</small><p>It reuses the route overview layout with live location on top, so it feels familiar. The few numbers that matter while driving stay large and in the same place.</p></div><div class="t"><small>What testing showed</small><p>Live mode wasn’t covered in the usability tests.</p></div></div></div>
           <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-06.jpg" alt="Live trip wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi"><figure class="ph"><img data-asset="po-fl-09.jpg" alt="Final live trip" loading="lazy"><figcaption>Final</figcaption></figure></div></div></article>
 
-        <article class="pax-ch rv"><div class="pax-tx"><div class="pax-eb"><b>07</b><span>Charge</span><i>Performance with personalization</i></div><h4>Charging time becomes <em>useful time.</em></h4>
+        <article class="pax-ch tri rv"><div class="pax-tx"><div class="pax-eb"><b>07</b><span>Charge</span><i>Performance with personalization</i></div><h4>Charging time becomes <em>useful time.</em></h4>
           <p class="what">Home shows the charging state with a progress bar. At the stop, a charge-details screen covers progress, speed and cost, a Disconnect Charger button, and nearby restaurants, shops and coffee.</p>
           <div class="pax-notes"><div><small>Why this</small><p>Competitor apps showed progress but nothing to do nearby, and reviews asked for it. Suggestions appear as soon as the car is plugged in, so a 30-minute stop doesn’t feel wasted.</p></div><div class="t"><small>What testing showed</small><p>Testers loved the nearby suggestions. One early tester wanted a visual bar instead of numbers, and the final uses a segmented progress bar.</p></div></div></div>
-          <div class="pax-vis"><figure class="lo"><img data-asset="po-lo-07.jpg" alt="Charging stop wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img data-asset="po-fl-10.jpg" alt="Home while charging" loading="lazy"><figcaption>Charging on home</figcaption></figure><figure class="ph"><img data-asset="po-fl-11.jpg" alt="Charging stop with nearby places" loading="lazy"><figcaption>At the stop</figcaption></figure></div></div></article>
+          <div class="pax-vis"><figure class="lo"><img src="assets/media/po-lo-07b.jpg" alt="Charging stop wireframe" loading="lazy"><figcaption>Wireframe</figcaption></figure><span class="ar" aria-hidden="true"></span><div class="hi two"><figure class="ph"><img src="assets/media/po-fl-07b.jpg" alt="Home while charging" loading="lazy"><figcaption>Charging on home</figcaption></figure><figure class="ph"><img src="assets/media/po-fl-07c.jpg" alt="Charging stop with nearby places" loading="lazy"><figcaption>At the stop</figcaption></figure></div></div></article>
       </section>
 
       <section class="pax-sec">
