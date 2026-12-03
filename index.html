@@ -2118,6 +2118,38 @@ footer{background:#F4F4F4;padding:clamp(40px,4.5vw,60px) var(--gutter) clamp(120
 .sub .va-wfs .va-wf i:nth-child(2){height:70px}
 .sub .va-wfs h4{font:600 16px var(--display)}
 .sub .va-wfs p{font:400 14px/1.45 var(--display);color:#666}
+.sub .cpgn{margin-top:clamp(28px,4vw,56px);display:grid;gap:clamp(40px,5vw,72px)}
+.sub .cpgn-film{position:relative;border-radius:clamp(24px,3vw,40px);overflow:hidden;background:#0a0a0a;aspect-ratio:16/9}
+.sub .cpgn-film video{display:block;width:100%;height:100%;object-fit:cover}
+.sub .cpgn-film span{position:absolute;left:20px;bottom:18px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#111;font:600 12px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.sub .cpgn-hd{max-width:720px;margin:0 auto clamp(22px,2.6vw,34px);text-align:center}
+.sub .cpgn-hd small{display:block;margin-bottom:12px;font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--va)}
+.sub .cpgn-hd h3{margin:0 0 12px;font:600 clamp(28px,3.4vw,44px)/1.05 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.sub .cpgn-hd p{font:400 clamp(15px,1.3vw,17px)/1.6 var(--display);color:#666}
+.sub .cpgn-fig{margin:0;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid #EEE;overflow:hidden}
+.sub .cpgn-fig img,.sub .cpgn-fig video{display:block;width:100%;height:auto}
+.sub .cpgn-fig figcaption{padding:14px 18px 16px;font:500 13.5px/1.4 var(--display);color:#6b7587;text-align:center}
+.sub .cpgn-fig.round{background:none;border:0}
+.sub .cpgn-fig.round img{border-radius:28px}
+.sub .cpgn-fig.vid video{flex:1;min-height:0;object-fit:cover}
+.sub .cpgn-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.sub .cpgn-two .cpgn-fig.round img{height:100%;object-fit:cover}
+.sub .cpgn-two .cpgn-fig.round{height:100%}
+.sub .cpgn-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.sub .cpgn-tri>div{display:grid;gap:4px;padding:18px 20px;border:1px solid #EEE;border-radius:22px;background:#fff}
+.sub .cpgn-tri b{font:600 16px/1.25 var(--display);color:var(--va);letter-spacing:-.01em}
+.sub .cpgn-tri span{font:400 14.5px/1.5 var(--display);color:#666}
+@media (max-width:760px){.sub .cpgn-two,.sub .cpgn-tri{grid-template-columns:minmax(0,1fr)}}.sub .wfv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sub .wfv-c{display:flex;flex-direction:column;padding:clamp(14px,1.4vw,20px);border:1px solid #EEE;border-radius:28px;background:#fff}
+.sub .wfv-c video{display:block;width:100%;height:auto;aspect-ratio:480/914;border-radius:18px;background:#fff;margin-bottom:16px}
+.sub .wfv-c h4{margin:0 0 12px;font:600 19px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.sub .wfv-c ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:wfv}
+.sub .wfv-c li{position:relative;display:grid;gap:2px;padding-left:28px;counter-increment:wfv}
+.sub .wfv-c li:before{content:counter(wfv);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#EEF2FF;color:var(--va);font:600 11px/20px var(--display);text-align:center}
+.sub .wfv-c li b{font:600 14px/1.3 var(--display);color:var(--va)}
+.sub .wfv-c li span{font:400 14px/1.45 var(--display);color:#666}
+@media (max-width:980px){.sub .wfv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sub .wfv{grid-template-columns:minmax(0,1fr)}}
 .sub .va-clock{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,60px);align-items:center;background:radial-gradient(80% 140% at 50% 120%,#1e2f6b,#0b0b0b 65%);color:#fff;border-radius:clamp(24px,2.6vw,40px);padding:clamp(34px,4vw,60px)}
 .sub .va-clock .cn{font:600 clamp(70px,10vw,140px)/.9 var(--display);letter-spacing:-.05em}
 .sub .va-clock .cn small{font-size:.3em;font-weight:400;color:#aaa;margin-left:8px;letter-spacing:0}
@@ -8056,7 +8088,7 @@ body.dock-sm .dock.dock-hide{transform:translate(-50%,calc(100% + 30px));opacity
     <div class="pg reel" data-name="Reel" style="left:79.5%;top:99.5%;--rot:4deg;--fd:1.6s" aria-label="Reels">
       <div class="rl-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
       <div class="rl-top"><span class="rl-av"></span><b>yashi</b><em>in the studio</em></div>
-      <div class="rl-media"><video data-asset="reel-1.mp4" data-poster-asset="reel-1.jpg" muted playsinline preload="auto"></video><video data-asset="reel-2.mp4" data-poster-asset="reel-2.jpg" muted playsinline preload="auto"></video><video data-asset="reel-3.mp4" data-poster-asset="reel-3.jpg" muted playsinline preload="auto"></video><video data-asset="reel-4.mp4" data-poster-asset="reel-4.jpg" muted playsinline preload="auto"></video><video data-asset="reel-5.mp4" data-poster-asset="reel-5.jpg" muted playsinline preload="auto"></video><video data-asset="reel-6.mp4" data-poster-asset="reel-6.jpg" muted playsinline preload="auto"></video><video data-asset="reel-7.mp4" data-poster-asset="reel-7.jpg" muted playsinline preload="auto"></video><video data-asset="reel-8.mp4" data-poster-asset="reel-8.jpg" muted playsinline preload="auto"></video><video data-asset="reel-9.mp4" data-poster-asset="reel-9.jpg" muted playsinline preload="auto"></video><video data-asset="reel-10.mp4" data-poster-asset="reel-10.jpg" muted playsinline preload="auto"></video><video data-asset="reel-11.mp4" data-poster-asset="reel-11.jpg" muted playsinline preload="auto"></video></div><div class="rl-note" aria-hidden="true"><svg viewBox="0 0 420 610"><g transform="translate(420 0) scale(-1 1)"><path class="ar" d="M40 600C50 520 70 450 110 400C160 330 240 280 320 290C380 300 400 360 370 410C330 470 220 470 140 430C60 390 50 280 90 200C120 140 170 100 236 66"/><path class="hd" d="M128 40L246 52L204 150"/></g></svg><p><span class="l1">yes, that’s me riding</span><span class="l2">the car we made…</span><span class="l3">and yes, I bumped into</span><span class="l4">all the cones</span></p></div><div class="rl-sp"><img class="spv" alt=""><img data-asset="reel-1-s.jpg" alt="" hidden><img data-asset="reel-2-s.jpg" alt="" hidden><img data-asset="reel-3-s.jpg" alt="" hidden><img data-asset="reel-4-s.jpg" alt="" hidden><img data-asset="reel-5-s.jpg" alt="" hidden><img data-asset="reel-6-s.jpg" alt="" hidden><img data-asset="reel-7-s.jpg" alt="" hidden><img data-asset="reel-8-s.jpg" alt="" hidden><img data-asset="reel-9-s.jpg" alt="" hidden><img data-asset="reel-10-s.jpg" alt="" hidden><img data-asset="reel-11-s.jpg" alt="" hidden></div>
+      <div class="rl-media"><video loop data-asset="reel-1.mp4" data-poster-asset="reel-1.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-2.mp4" data-poster-asset="reel-2.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-3.mp4" data-poster-asset="reel-3.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-4.mp4" data-poster-asset="reel-4.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-5.mp4" data-poster-asset="reel-5.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-6.mp4" data-poster-asset="reel-6.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-7.mp4" data-poster-asset="reel-7.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-8.mp4" data-poster-asset="reel-8.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-9.mp4" data-poster-asset="reel-9.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-10.mp4" data-poster-asset="reel-10.jpg" muted playsinline preload="auto"></video><video loop data-asset="reel-11.mp4" data-poster-asset="reel-11.jpg" muted playsinline preload="auto"></video></div><div class="rl-note" aria-hidden="true"><svg viewBox="0 0 420 610"><g transform="translate(420 0) scale(-1 1)"><path class="ar" d="M40 600C50 520 70 450 110 400C160 330 240 280 320 290C380 300 400 360 370 410C330 470 220 470 140 430C60 390 50 280 90 200C120 140 170 100 236 66"/><path class="hd" d="M128 40L246 52L204 150"/></g></svg><p><span class="l1">yes, that’s me riding</span><span class="l2">the car we made…</span><span class="l3">and yes, I bumped into</span><span class="l4">all the cones</span></p></div><div class="rl-sp"><img class="spv" alt=""><img data-asset="reel-1-s.jpg" alt="" hidden><img data-asset="reel-2-s.jpg" alt="" hidden><img data-asset="reel-3-s.jpg" alt="" hidden><img data-asset="reel-4-s.jpg" alt="" hidden><img data-asset="reel-5-s.jpg" alt="" hidden><img data-asset="reel-6-s.jpg" alt="" hidden><img data-asset="reel-7-s.jpg" alt="" hidden><img data-asset="reel-8-s.jpg" alt="" hidden><img data-asset="reel-9-s.jpg" alt="" hidden><img data-asset="reel-10-s.jpg" alt="" hidden><img data-asset="reel-11-s.jpg" alt="" hidden></div>
       <svg class="rl-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg>
     </div>
     <div class="pg ctrlw" data-name="Widget (rings)" style="left:15%;top:34.9%;--rot:-5deg;--fd:.8s" aria-label="Design process widget"><span class="cw-c" style="--p:0.82;--i:1" title="Design"><svg class="cw-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.2"/><circle class="cw-fill" cx="22" cy="22" r="20.2" pathLength="100"/></svg><svg class="cw-ic" viewBox="0 0 24 24"><g transform="translate(0 24) scale(1 -1)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4z"/><path d="m18 13-1.4-6.9a1 1 0 0 0-.7-.8L3.2 2a1 1 0 0 0-1.2 1.2l3.3 12.7a1 1 0 0 0 .8.7L13 18"/><path d="m2.3 2.3 7.3 7.3"/><circle cx="11" cy="11" r="2"/></g></svg></span><span class="cw-c" style="--p:0.64;--i:3" title="Prototype"><svg class="cw-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.2"/><circle class="cw-fill" cx="22" cy="22" r="20.2" pathLength="100"/></svg><svg class="cw-ic" viewBox="0 0 24 24"><path d="M6 5l13 5.2-5.6 1.9-1.9 5.6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="cw-c" style="--p:0.9;--i:0" title="Research"><svg class="cw-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.2"/><circle class="cw-fill" cx="22" cy="22" r="20.2" pathLength="100"/></svg><svg class="cw-ic" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.3" cy="8.5" r="2.7"/><path d="M2.8 19.5c.4-3.4 2.8-5.4 5.7-5.4s5.3 2 5.7 5.4"/><path d="M15.4 14.2c.3 0 .6-.1.9-.1 2.6 0 4.6 1.8 4.9 5.4"/></g></svg></span><span class="cw-c" style="--p:0.47;--i:2" title="Layers"><svg class="cw-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.2"/><circle class="cw-fill" cx="22" cy="22" r="20.2" pathLength="100"/></svg><svg class="cw-ic" viewBox="0 0 24 24"><path d="M12 3.8 20.5 8.5 12 13.2 3.5 8.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 12.2 12 16.9l8.5-4.7M3.5 15.9 12 20.6l8.5-4.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -8522,7 +8554,7 @@ body.dock-sm .dock.dock-hide{transform:translate(-50%,calc(100% + 30px));opacity
   </section>
   <div class="va-ctas rv"><a class="va-cta dark" href="#aig-colab-testing">See what I built <span>→</span></a><a class="va-cta" href="#project-aig-digital">View the digital side <span>→</span></a></div>
   <section class="ai-film rv" aria-label="Walkthrough video"><div class="hd"><span class="ai-k">Walkthrough</span><h2>Step inside the AIG Atlanta office</h2><p>A rendered walkthrough of the spaces I designed: lobby, Edgewood wayfinding, distraction-free glass, collab wall and the stairs.</p></div>
-    <div class="fr"><video data-asset="ai-walk.mp4" data-poster-asset="ai-walk-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video></div></section>
+    <div class="fr"><video data-asset="ai-walk.mp4" data-poster-asset="ai-walk-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video></div></section>
   <a class="ai-twin rv" href="#project-aig-digital"><div class="t"><span class="ai-k">Also from AIG × SCADpro, UX/UI</span><h3>This project has a digital side too</h3><p>The Elevator Connect kiosk, the Zenith interactive wall and the AIG Journey touchscreen I designed for the same building live on the UX/UI page.</p><b>Open the digital side <i>→</i></b></div><div class="imgs"><img data-asset="ai-kui.jpg" alt=""><img data-asset="ai-zr1.jpg" alt=""><img data-asset="ai-el0.jpg" alt=""></div></a>
 
   <section class="po-sec">
@@ -10513,7 +10545,6 @@ function removePage() {
         <div><b>3</b><div><small>Patient</small><h4>Multi-language, jargon-free guidance</h4><p>Anyone can report with confidence.</p></div></div>
       </div>
     </div>
-    <div class="va-vid rv"><video data-asset="vaers-intro.mp4" data-poster-asset="vaers-intro-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video></div>
 
     <div class="po-head rv"><h2>Finding the Visual Language</h2><p>We explored three stylescapes and let users decide. Over half chose Friendly & Photographic, a third chose Clinical & Minimal. So we combined them: real people inside a clean, credible interface.</p></div>
     <div class="va-tabbed va-boards rv"><div class="po-tabs" role="tablist"><button type="button" data-p="0">Clinical Clarity <small>32.4%</small></button><button type="button" data-p="1" class=on>Confidence Care <small>51.4%</small></button><button type="button" data-p="2">Safe Together <small>16.2%</small></button></div><div class="va-panes"><figure class="va-pane va-board" data-p="0"><img data-asset="va-18.jpg" alt="Clinical Clarity stylescape">
@@ -10610,7 +10641,7 @@ function removePage() {
         </ol>
         <div class="vc-q"><span>What happens after I submit my report?</span><span>How long do side effects typically last?</span><span>When should I seek emergency care?</span><span>How is my data protected?</span><span>Can I update my report later?</span></div>
       </div>
-      <video src="assets/media/vm-chatbot.mp4" poster="assets/media/vm-chatbot-poster.jpg" width="540" height="1174" controls muted loop playsinline preload="metadata" aria-label="Walkthrough of the final AI chatbot"></video>
+      <video src="assets/media/vm-chatbot.mp4" poster="assets/media/vm-chatbot-poster.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Walkthrough of the final AI chatbot"></video>
     </div>
   </section>
 
@@ -10665,12 +10696,12 @@ function removePage() {
     </div>
     <div class="va-keys rv"><div><b>Event first</b><h4>What happened leads</h4><p>The old form asked 13 personal questions before anything about the reaction. Now people start with what they came to describe.</p></div><div><b>Branching</b><h4>Only what’s relevant</h4><p>Role sets the path, and Medical Care Details appears only if the person sought care.</p></div><div><b>Closed loop</b><h4>Review, then follow-up</h4><p>A summary before submitting, confirmation after, and the option to save it or create an account.</p></div></div>
 
-    <div class="po-head rv"><h2>Wireframes</h2><p>Deciding the skeleton first. We kept the wireframes black and white on purpose, to lock in structure and hierarchy before adding color and brand.</p></div>
-    <div class="va-wfs rv">
-      <div><div class="va-wf"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div><h4>Home</h4><p>Quick Report button, monthly stats, seasonal vaccine trends.</p></div>
-      <div><div class="va-wf"><i class="s"></i><i></i><i></i><i></i><i class="s"></i></div><h4>Sign Up</h4><p>Saved profiles and a personalized feed give a reason to return.</p></div>
-      <div><div class="va-wf"><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div><h4>Vaccine Info</h4><p>A dedicated page per vaccine instead of walls of text.</p></div>
-      <div><div class="va-wf"><i class="s"></i><i></i><i class="s"></i><i></i><i></i></div><h4>Responsive Intake</h4><p>Conversational form, progress bar, follow-up after submit.</p></div>
+    <div class="po-head rv"><h2>Wireframes</h2><p>Deciding the skeleton first. We kept the wireframes black and white on purpose, to lock in structure and hierarchy before adding color and brand. Each one is a low-fidelity walkthrough of the screen.</p></div>
+    <div class="wfv rv">
+      <article class="wfv-c"><video src="assets/media/vw-home.mp4" poster="assets/media/vw-home-poster.jpg" width="480" height="914" muted loop playsinline preload="none" aria-label="Low-fidelity walkthrough: Home Screen"></video><h4>Home Screen</h4><ol><li><b>Quick report features</b><span>A high-visibility primary action button</span></li><li><b>Reporting statistics</b><span>Monthly reporting statistics boost engagement</span></li><li><b>Seasonal vaccine trends</b><span>Seasonal updates based on vaccine trends</span></li></ol></article>
+      <article class="wfv-c"><video src="assets/media/vw-signup.mp4" poster="assets/media/vw-signup-poster.jpg" width="480" height="914" muted loop playsinline preload="none" aria-label="Low-fidelity walkthrough: Sign Up Flow"></video><h4>Sign Up Flow</h4><ol><li><b>Sign up experience</b><span>Users create accounts through sign-up</span></li><li><b>Personalized dashboard</b><span>Personalized news based on vaccinations</span></li><li><b>Coming back to VAERS</b><span>Personalized dashboards encourage returning user engagement</span></li></ol></article>
+      <article class="wfv-c"><video src="assets/media/vw-info.mp4" poster="assets/media/vw-info-poster.jpg" width="480" height="914" muted loop playsinline preload="none" aria-label="Low-fidelity walkthrough: Vaccine Information"></video><h4>Vaccine Information</h4><ol><li><b>Specific vaccine information</b><span>Dedicated pages for each vaccine</span></li><li><b>Organized educational experience</b><span>Organized information improves vaccine insight accessibility</span></li></ol></article>
+      <article class="wfv-c"><video src="assets/media/vw-intake.mp4" poster="assets/media/vw-intake-poster.jpg" width="480" height="914" muted loop playsinline preload="none" aria-label="Low-fidelity walkthrough: Responsive Patient Intake"></video><h4>Responsive Patient Intake</h4><ol><li><b>New responsive form</b><span>Similar to a chatbot, with a conversational approach</span></li><li><b>Controlled disclosure flow</b><span>Progress bar and plain language</span></li><li><b>Educational follow-up</b><span>Users can see statistics and other reports</span></li></ol></article>
     </div>
 
     <div class="po-head rv"><h2>Built for a 14-Minute Visit</h2></div>
@@ -10681,14 +10712,14 @@ function removePage() {
       <div class="rv"><i>3</i><h4>Review + submit</h4><p>Patient, vaccine, and symptom timeline in one view. Submit without leaving the workflow.</p></div>
     </div>
     <div class="va-callout rv"><h4>Quick Report fallback</h4><p>When systems can’t share data, a Quick Form lets clinicians paste patient details into a streamlined structure. Symptoms use standardized medical terms in an alphabetical dropdown for faster, more accurate reports. A summary screen verifies everything before direct submission.</p></div>
-    <div class="va-vid rv" style="aspect-ratio:2044/1232"><video data-asset="vaers-desk.mp4" data-poster-asset="vaers-desk-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video></div>
+    <div class="va-vid rv" style="aspect-ratio:2044/1232"><video data-asset="vaers-desk.mp4" data-poster-asset="vaers-desk-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video></div>
   </section>
 
   <section class="po-sec" id="vaers-final">
     <div class="po-head rv"><h2>Meet the New VAERS</h2><p>The final mobile experience: friendly, photographic, and clinically clear. Every screen traces back to a pain point from our research.</p></div>
     <div class="va-reel rv" aria-label="Scrolling reel of all prototype screens"><div class="track"><div class="va-rf"><img data-asset="va-21.jpg" alt=""></div><div class="va-rf"><img data-asset="va-00.jpg" alt=""></div><div class="va-rf"><img data-asset="va-22.jpg" alt=""></div><div class="va-rf"><img data-asset="va-23.jpg" alt=""></div><div class="va-rf"><img data-asset="va-24.jpg" alt=""></div><div class="va-rf"><img data-asset="va-25.jpg" alt=""></div><div class="va-rf"><img data-asset="va-26.jpg" alt=""></div><div class="va-rf"><img data-asset="va-27.jpg" alt=""></div><div class="va-rf"><img data-asset="va-28.jpg" alt=""></div><div class="va-rf"><img data-asset="va-29.jpg" alt=""></div><div class="va-rf"><img data-asset="va-30.jpg" alt=""></div><div class="va-rf"><img data-asset="va-31.jpg" alt=""></div><div class="va-rf"><img data-asset="va-32.jpg" alt=""></div><div class="va-rf"><img data-asset="va-33.jpg" alt=""></div><div class="va-rf"><img data-asset="va-34.jpg" alt=""></div><div class="va-rf"><img data-asset="va-35.jpg" alt=""></div><div class="va-rf"><img data-asset="va-36.jpg" alt=""></div><div class="va-rf"><img data-asset="va-37.jpg" alt=""></div><div class="va-rf"><img data-asset="va-38.jpg" alt=""></div><div class="va-rf"><img data-asset="va-39.jpg" alt=""></div><div class="va-rf"><img data-asset="va-40.jpg" alt=""></div><div class="va-rf"><img data-asset="va-41.jpg" alt=""></div><div class="va-rf"><img data-asset="va-42.jpg" alt=""></div><div class="va-rf"><img data-asset="va-43.jpg" alt=""></div><div class="va-rf"><img data-asset="va-44.jpg" alt=""></div><div class="va-rf"><img data-asset="va-45.jpg" alt=""></div><div class="va-rf"><img data-asset="va-46.jpg" alt=""></div><div class="va-rf"><img data-asset="va-47.jpg" alt=""></div><div class="va-rf"><img data-asset="va-48.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-21.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-00.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-22.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-23.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-24.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-25.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-26.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-27.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-28.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-29.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-30.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-31.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-32.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-33.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-34.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-35.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-36.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-37.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-38.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-39.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-40.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-41.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-42.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-43.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-44.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-45.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-46.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-47.jpg" alt=""></div><div class="va-rf" aria-hidden="true"><img data-asset="va-48.jpg" alt=""></div></div></div>
     <p class="va-cap">The full mobile prototype. Hover to pause.</p>
-    <div class="va-video rv"><span class="va-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><b>Meet the New VAERS</b><small>Product film</small></div>
+    <div class="va-vid rv"><video data-asset="vaers-intro.mp4" data-poster-asset="vaers-intro-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video></div>
     <div class="va-flow rv"><div class="va-fh"><span class="fn">01</span><div><h3>A front door people understand</h3><p>Reporting is the first action on the page, and the menu matches the new three-part site map.</p></div></div>
       <div class="va-phones"><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-21.jpg" alt="Homepage"></div><figcaption><h4>Homepage</h4><p>Start a Report up top, live monthly stats, and trending vaccine topics.</p></figcaption></figure><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-45.jpg" alt="Personalized home"></div><figcaption><h4>Personalized home</h4><p>Signed-in users get their own vaccines, saved drafts, and a welcome by name.</p></figcaption></figure><figure class="va-dv"><div class="va-pf"><img data-asset="va-44.jpg" alt="Navigation"></div><figcaption><h4>Navigation</h4><p>Sign Up, Report Now, Vaccine Information, About VAERS. Four clear doors.</p></figcaption></figure><figure class="va-dv"><div class="va-pf"><img data-asset="va-00.jpg" alt="Who is filling this out?"></div><figcaption><h4>Who is filling this out?</h4><p>Patient, caregiver, or healthcare professional. Each gets its own path.</p></figcaption></figure></div></div><div class="va-flow rv"><div class="va-fh"><span class="fn">02</span><div><h3>Choose your pace</h3><p>People arrive with different levels of confidence and information, so we let them choose how to report.</p></div></div>
       <div class="va-phones"><figure class="va-dv"><div class="va-pf"><img data-asset="va-22.jpg" alt="Intention"></div><figcaption><h4>Intention</h4><p>Health concern or routine experience. Positive reports count too.</p></figcaption></figure><figure class="va-dv"><div class="va-pf"><img data-asset="va-23.jpg" alt="Version of form"></div><figcaption><h4>Version of form</h4><p>Responsive Form for guidance, Quick Report for people with details ready.</p></figcaption></figure><figure class="va-dv"><div class="va-pf"><img data-asset="va-46.jpg" alt="File upload"></div><figcaption><h4>File upload</h4><p>Clinicians can connect MyChart or Epic instead of typing it all again.</p></figcaption></figure><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-24.jpg" alt="Before you start"></div><figcaption><h4>Before you start</h4><p>Explains how the report is used and what information helps, before asking anything.</p></figcaption></figure></div></div><div class="va-flow rv"><div class="va-fh"><span class="fn">03</span><div><h3>Responsive form: one question at a time</h3><p>Plain language, progressive disclosure, and answers that stack as editable chips so people never lose their place.</p></div></div>
@@ -10698,11 +10729,44 @@ function removePage() {
       <div class="va-phones"><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-39.jpg" alt="Education follow-up"></div><figcaption><h4>Education follow-up</h4><p>“60% of reporters also had these symptoms.” Trends, timelines, and AI-summarized reports.</p></figcaption></figure><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-40.jpg" alt="Vaccine information"></div><figcaption><h4>Vaccine information</h4><p>Seasonal vaccines and age groups, organized for quick scanning.</p></figcaption></figure><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-41.jpg" alt="Vaccine overview"></div><figcaption><h4>Vaccine overview</h4><p>Key facts at a glance: reports, efficacy, minimum age, share non-serious.</p></figcaption></figure><figure class="va-dv"><div class="va-pf scroll" tabindex=0><img data-asset="va-42.jpg" alt="Vaccine data"></div><figcaption><h4>Vaccine data</h4><p>Side effects, symptom timeline, and severity distribution as clean charts.</p></figcaption></figure></div></div>
     <div class="va-feat rv"><div><h4>Built for one hand</h4><p>Full-width buttons, large tap targets, and one decision per screen.</p></div><div><h4>Always know where you are</h4><p>A four-step progress bar (Patient, Vaccine, Symptoms, Submit) on every form screen.</p></div><div><h4>Nothing is a dead end</h4><p>Skip, edit any past answer, or ask VERA, at every step.</p></div></div>
 
+    <div class="va-vid rv"><video muted loop data-asset="vaers-promo.mp4" data-poster-asset="vaers-promo-poster.jpg" playsinline preload="metadata"></video></div>
     <div id="va-campaign" class="va-anchor"></div>
     <div class="po-head rv"><h2>The Campaign</h2><p>Awareness was the biggest gap, so the ecosystem starts before anyone opens VAERS: posters, a post-vaccination brochure with a QR code, and a reward loop inspired by the fitness app Keep.</p></div>
     <div class="va-loop rv"><div><i>1</i><h4>Educate</h4><p>Browse the vaccine education page.</p></div><div><i>2</i><h4>Report</h4><p>Share your vaccination experience.</p></div><div><i>3</i><h4>Reward</h4><p>Earn a pin or sticker.</p></div><div><i>4</i><h4>Feedback</h4><p>See how your report helped.</p></div></div>
     <div class="po-ps rv"><div><h3>For clinicians</h3><p>Printed materials in exam rooms and nurse stations, digital screens, and follow-up that frames VAERS as the nation’s early warning system for vaccine safety.</p></div><div><h3>For the public</h3><p>Reward engagement, community outreach, and post-vaccine messages. A tri-fold brochure explains what VAERS is, who can report, and starts a report with one QR scan.</p></div></div>
-    <div class="va-vid rv"><video data-asset="vaers-promo.mp4" data-poster-asset="vaers-promo-poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="cpgn">
+      <div class="cpgn-film rv"><video src="assets/media/cp-film.mp4" poster="assets/media/cp-film-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Campaign film: families arriving at a clinic"></video><span>Campaign film</span></div>
+
+      <div class="cpgn-blk rv">
+        <div class="cpgn-hd"><small>01 · Posters</small><h3>Three messages, three audiences</h3><p>Large-format posters for clinic walls and waiting rooms. Each leads with one human message, backs it with a single fact, and ends on the same three steps and a QR code that opens the report form.</p></div>
+        <figure class="cpgn-fig"><img src="assets/media/cp-posters.webp" alt="Three VAERS posters: Reporting Makes a Difference, Clinical Insight Starts with Reporting, Protect the People You Care for" loading="lazy"></figure>
+        <div class="cpgn-tri"><div><b>Reporting Makes a Difference</b><span>For patients. Over 200 people report to VAERS every month.</span></div><div><b>Clinical Insight Starts with Reporting</b><span>For clinicians. VAERS is a national early warning system for vaccine safety.</span></div><div><b>Protect the People You Care for</b><span>For caregivers. Every report shared helps protect your loved ones.</span></div></div>
+      </div>
+
+      <div class="cpgn-blk rv">
+        <div class="cpgn-hd"><small>02 · Brochure</small><h3>A tri-fold that starts a report</h3><p>Handed out after vaccination. The outside explains what VAERS is and who can submit. The inside covers common side effects, why one report matters, and three steps to report with a QR scan.</p></div>
+        <div class="cpgn-two">
+          <figure class="cpgn-fig"><img src="assets/media/cp-brochure-out.jpg" alt="Outside of the tri-fold brochure: Your Voice Helps Keep Vaccines Safe" loading="lazy"><figcaption>Outside: what VAERS is and who can report</figcaption></figure>
+          <figure class="cpgn-fig"><img src="assets/media/cp-brochure-in.webp" alt="Inside of the brochure: side effects, why your voice matters, and how to report" loading="lazy"><figcaption>Inside: side effects, why it matters, three steps</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="cpgn-blk rv">
+        <div class="cpgn-hd"><small>03 · Out in the world</small><h3>Where people actually meet it</h3><p>Awareness has to show up where people already are: in their feed, and in the clinic at the moment they get vaccinated.</p></div>
+        <div class="cpgn-two">
+          <figure class="cpgn-fig round"><img src="assets/media/cp-feed.webp" alt="A person watching the VAERS ad in a social video feed" loading="lazy"><figcaption>In the feed: a short sponsored ad that points to the report</figcaption></figure>
+          <figure class="cpgn-fig round"><img src="assets/media/cp-volunteer.webp" alt="A volunteer handing a VAERS card to a visitor at a table with stickers and pins" loading="lazy"><figcaption>In the clinic: a volunteer table with brochures, stickers and pins</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="cpgn-blk rv">
+        <div class="cpgn-hd"><small>04 · Rewards</small><h3>Report, then wear it</h3><p>Finishing a report earns a pin or sticker with the vaccine bottle and the other VERA characters. It is a small thank-you, and a conversation starter that spreads awareness on its own.</p></div>
+        <div class="cpgn-two">
+          <figure class="cpgn-fig round"><img src="assets/media/cp-badge.webp" alt="A person wearing the vaccine bottle pin" loading="lazy"><figcaption>The vaccine bottle pin, worn</figcaption></figure>
+          <figure class="cpgn-fig vid"><video src="assets/media/cp-pins.mp4" poster="assets/media/cp-pins-poster.jpg" width="640" height="954" muted loop playsinline preload="metadata" aria-label="The full set of reward pins and stickers"></video><figcaption>The full set of pins and stickers</figcaption></figure>
+        </div>
+      </div>
+    </div>
 
     <div class="po-head rv"><h2>Impact</h2></div>
     <div class="va-two">
@@ -10711,8 +10775,6 @@ function removePage() {
     </div>
     <div class="va-deliver rv"><div><b>01</b><h4>A VAERS campaign</h4></div><div><b>02</b><h4>A modernized VAERS platform</h4></div><div><b>03</b><h4>A connected VAERS ecosystem</h4></div></div>
 
-    <div class="po-head rv"><h2>Next Steps</h2><p>What we’d validate if the project continued.</p></div>
-    <div class="va-next rv"><div><h4>Test the hi-fi flows</h4><p>Run usability tests on the final screens with caregivers and non-native English speakers.</p></div><div><h4>Prove the integration</h4><p>Work with Deloitte engineers to confirm Epic/MyChart data exchange and privacy requirements.</p></div><div><h4>Measure the campaign</h4><p>Track brochure QR scans through to completed reports to see if awareness turns into action.</p></div></div>
 
     <div class="va-role rv"><h2>My Role</h2>
       <p>I was the lead UX strategist, on a team of seven with three UX designers. I led the strategy work that turned the research into the direction for the redesign: who reports, where they get stuck, and what a simpler form needed to do.</p>
@@ -11026,7 +11088,7 @@ function removePage() {
 
   <section class="po-sec ai-zw" id="aig-digital-zenith">
     <div class="ai-head rv"><span class=ai-k>Also designed, Zenith wall</span><h2>Zenith: an interactive wall for exploring Atlanta</h2><p>A second touchscreen I designed for the AIG office: a large wall display in the common area where employees and visitors pick an Atlanta neighborhood and play a short game about it. It turns a lobby wall into a way to connect with the city AIG just moved into.</p></div>
-    <div class="zw-vid rv"><video data-asset="ai-zen.mp4" data-poster-asset="ai-zen-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video></div>
+    <div class="zw-vid rv"><video data-asset="ai-zen.mp4" data-poster-asset="ai-zen-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video></div>
     <ol class="zw-flow rv"><li><b>01</b>Tap to start<small>“Welcome to Zenith”</small></li><li><b>02</b>Pick a neighborhood<small>Live map of Atlanta</small></li><li><b>03</b>Play the experience<small>A mini-game per area</small></li><li><b>04</b>Learn + keep exploring<small>Fact card, then next</small></li></ol>
     <div class="zw-games rv">
       <div class="tb"><button type="button" class="on">Brookhaven</button><button type="button">Edgewood</button><button type="button">West End</button><button type="button">Grant Park</button></div>
@@ -11381,7 +11443,7 @@ function removePage() {
           <p>It’s Saturday morning and you’re heading to the beach in your Porsche EV. This is the whole trip, screen by screen: what each one does, why it looks the way it does, and what we learned when people used it.</p>
           <div class="pax-ctas"><a class="pax-btn d" href="#pax-proto">Try the prototype →</a></div>
         </div>
-        <div class="pax-hero-vid"><video data-asset="po-app.mp4" width="408" height="840" controls muted loop playsinline preload="metadata" data-autoplay></video></div>
+        <div class="pax-hero-vid"><video data-asset="po-app.mp4" width="408" height="840" muted loop playsinline preload="metadata" data-autoplay></video></div>
       </header>
       <div class="pax-tick" aria-hidden="true"><div><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i><span>PLAN A TRIP</span><i>●</i><b>SEND TO CAR</b><i>●</i><span>CHARGE</span><i>●</i><b>ARRIVE</b><i>●</i></div></div>
       <div class="pax-kpis rv"><div><b class="pax-stat">85<small>%</small></b><span>task success</span></div><div><b class="pax-stat">83.7</b><span>average SUS score</span></div><div><b class="pax-stat">7</b><span>taps, plan to live trip</span></div></div>
@@ -11530,7 +11592,7 @@ function removePage() {
     <div class="rp-brand rv"><img data-asset="rp-logo-t.png" alt="RePilot, Understands the Road. Understands You"></div>
     <div class="rp-award rv"><div class="logo"><img data-asset="rp-rookie.jpg" alt="The Rookie Awards logo"></div><div><span class="rp-k">Award</span><h3>Certificate winner, The Rookie Awards</h3><p>RePilot was recognized with a certificate in The Rookie Awards, an international competition for emerging creatives.</p></div></div>
     <div class="rp-intro rv"><p>RePilot is a <b>retrofit, emotion-aware driving assistant</b> that upgrades the car you already own. A small sensor kit, a dashboard display and gentle actuators use predictive AI, emotion recognition and real-time driving data to keep drivers focused, calm and aware. Unlike self-driving systems, <b>the driver always stays in control</b>. RePilot supports, it never takes over.</p></div>
-    <div class="rp-video rv" id="rpVideo"><video data-asset="rp-video.mp4" muted playsinline controls preload="metadata" width="640" height="360"></video></div>
+    <div class="rp-video rv" id="rpVideo"><video loop data-asset="rp-video.mp4" muted playsinline preload="metadata" width="640" height="360"></video></div>
     <div class="rp-po">
       <div class="rv"><img data-asset="rp-cloud-sad.jpg" alt=""><div><span class="rp-k">Problem</span><h3>Drivers lack adaptive safety and awareness.</h3><p>Most cars on the road today have no idea how their driver is feeling, and no way to help.</p></div></div>
       <div class="rv o"><img data-asset="rp-cloud-happy.jpg" alt=""><div><span class="rp-k">Opportunity</span><h3>Empathy-driven retrofit enhances driving safety.</h3><p>Bring emotion-aware support to existing cars, without asking anyone to buy a new one.</p></div></div>
@@ -12576,7 +12638,7 @@ function removePage() {
 
   <section class="po-sec">
     <div class="dr-intro rv"><h2>A quadcopter modeled, assembled and animated from scratch.</h2><p>A camera drone I designed to practice surface modeling and motion. The body is one smooth surface in a deep merlot, with clear five-blade props and a tilting camera underneath. I modeled every part in SolidWorks, then brought the assembly into KeyShot for materials, lighting and animation.</p></div>
-    <div class="dr-film rv" id="drFilm"><video data-asset="dr-film.mp4" data-poster-asset="dr-film-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
+    <div class="dr-film rv" id="drFilm"><video data-asset="dr-film.mp4" data-poster-asset="dr-film-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
   </section>
 
   <section class="po-sec" id="drone-research">
@@ -12635,7 +12697,7 @@ function removePage() {
 
   <section class="po-sec">
     <div class="dr-intro rv"><h2>A phone case that’s also your wallet.</h2><p>A concept Pixel 6 case designed for GUESS: a soft rose shell with a card pocket on the back, so you can leave the wallet at home. I modeled it in SolidWorks around the real phone, then rendered and animated it in KeyShot.</p></div>
-    <div class="dr-film rv pc-film" id="pcFilm"><video data-asset="pc-film.mp4" data-poster-asset="pc-film-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
+    <div class="dr-film rv pc-film" id="pcFilm"><video data-asset="pc-film.mp4" data-poster-asset="pc-film-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
   </section>
 
   <section class="po-sec" id="phonecase-research">
@@ -12687,7 +12749,7 @@ function removePage() {
 
   <section class="po-sec">
     <div class="dr-intro rv"><h2>A hair dryer, from a single profile sketch to an animated render.</h2><p>A compact dryer with a bulb-shaped body that flows straight into the handle, a slot nozzle and a slide switch. I modeled and assembled every part in SolidWorks, made the full engineering drawing, then rendered and animated it in KeyShot.</p></div>
-    <div class="dr-film rv" id="hdFilm"><video data-asset="hd-film.mp4" data-poster-asset="hd-film-poster.jpg" controls muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
+    <div class="dr-film rv" id="hdFilm"><video data-asset="hd-film.mp4" data-poster-asset="hd-film-poster.jpg" muted loop playsinline preload="metadata" data-autoplay></video><span class="tag">KeyShot animation</span></div>
   </section>
 
   <section class="po-sec" id="hairdryer-research">
@@ -13348,7 +13410,7 @@ document.querySelectorAll(".ctabs").forEach(nav=>{
 /* ---------- VAERS case study ---------- */
 document.querySelectorAll(".va-page").forEach(root=>{
   const vis=(el,cb,th=.25)=>{const o=new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting,e)),{threshold:th});o.observe(el);};
-  root.querySelectorAll('video[data-asset="vaers-intro.mp4"],.vc video').forEach(v=>vis(v,on=>{if(on)v.play().catch(()=>{});else v.pause();},.4));
+  root.querySelectorAll('video[data-asset="vaers-intro.mp4"],.vc video,.wfv video,.cpgn video').forEach(v=>vis(v,on=>{if(on)v.play().catch(()=>{});else v.pause();},.4));
   root.querySelectorAll(".vm").forEach(w=>{const b=[...w.querySelectorAll(".vm-pick button")],p=[...w.querySelectorAll(".vm-pn")];b.forEach((x,i)=>x.addEventListener("click",()=>{b.forEach((y,k)=>{y.classList.toggle("on",k===i);y.setAttribute("aria-selected",k===i)});p.forEach((y,k)=>y.classList.toggle("on",k===i))}))});
   const fromBelow=e=>e.boundingClientRect.top>0;
   root.querySelectorAll("[data-to]").forEach(el=>{const to=+el.dataset.to,big=to>999;let raf=0;el.textContent=big?to:0;
@@ -14232,5 +14294,10 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 </script>
 
-</body>
+<script>
+/* every video just plays: no controls, muted, loops, runs while on screen */
+(function(){try{var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
+function arm(v){if(v.__arm)return;v.__arm=1;v.controls=false;v.muted=true;v.loop=true;if(v.preload==="none")v.preload="metadata";io.observe(v)}
+function all(){document.querySelectorAll("video").forEach(arm)}all();new MutationObserver(all).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+</script></body>
 </html>
